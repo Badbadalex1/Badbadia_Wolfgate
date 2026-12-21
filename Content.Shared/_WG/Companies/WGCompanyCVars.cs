@@ -8,7 +8,7 @@ public sealed class WGCompanyCVars
 {
     /// <summary>Hours a player must have played in total before they can create a company.</summary>
     public static readonly CVarDef<int> CreateHours =
-        CVarDef.Create("wg.companies.create_hours", 25, CVar.SERVERONLY);
+        CVarDef.Create("wg.companies.create_hours", 1, CVar.SERVERONLY);
 
     /// <summary>
     /// The player's choice to show their company rank as their job title when they spawn as a member. Off keeps the title of
@@ -19,5 +19,5 @@ public sealed class WGCompanyCVars
 
     /// <summary>Thalers taken from the founder's bank to create a company; the fee leaves the economy.</summary>
     public static readonly CVarDef<int> CreateFee =
-        CVarDef.Create("wg.companies.create_fee", 100_000, CVar.SERVERONLY);
+        CVarDef.Create("wg.companies.create_fee", 69, CVar.SERVERONLY);
 }
