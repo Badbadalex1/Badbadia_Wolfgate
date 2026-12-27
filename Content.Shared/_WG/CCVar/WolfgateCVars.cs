@@ -52,39 +52,39 @@ public sealed class WolfgateCVars
 
     /// <summary>Private interaction sessions for consenting adults.</summary>
     public static readonly CVarDef<bool> IntimacyEnabled =
-        CVarDef.Create("wg.intimacy_enabled", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_enabled", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Enable contextual posture controls, facing and private motion during interactions.</summary>
     public static readonly CVarDef<bool> IntimacyPositions =
-        CVarDef.Create("wg.intimacy_positions", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_positions", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Enable character-specific interaction settings and finite fluid reserves.</summary>
     public static readonly CVarDef<bool> IntimacyPhysiology =
-        CVarDef.Create("wg.intimacy_physiology", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_physiology", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Enable reactions features within adult interactions.</summary>
     public static readonly CVarDef<bool> IntimacyReactions =
-        CVarDef.Create("wg.intimacy_reactions", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_reactions", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Enable species features within adult interactions.</summary>
     public static readonly CVarDef<bool> IntimacySpecies =
-        CVarDef.Create("wg.intimacy_species", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_species", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Enable pairing features within adult interactions.</summary>
     public static readonly CVarDef<bool> IntimacyPairing =
-        CVarDef.Create("wg.intimacy_pairing", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_pairing", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Enable continuity features within adult interactions.</summary>
     public static readonly CVarDef<bool> IntimacyContinuity =
-        CVarDef.Create("wg.intimacy_continuity", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_continuity", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Interaction equipment, personal crafting and keyed accessories.</summary>
     public static readonly CVarDef<bool> IntimacyEquipment =
-        CVarDef.Create("wg.intimacy_equipment", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_equipment", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Allow eligible adults to access the private vending catalogue.</summary>
     public static readonly CVarDef<bool> IntimacyLustVendor =
-        CVarDef.Create("wg.intimacy_lust_vendor", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_lust_vendor", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Shared prerequisites for the Lust vendor.</summary>
     public static bool AllowsLustVendor(IConfigurationManager cfg) =>
@@ -92,7 +92,7 @@ public sealed class WolfgateCVars
 
     /// <summary>Enable optional bladder simulation and release.</summary>
     public static readonly CVarDef<bool> IntimacyUrinationEnabled =
-        CVarDef.Create("wg.intimacy_urination_enabled", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_urination_enabled", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Require the same gates as physical interaction fluids.</summary>
     public static bool AllowsUrination(IConfigurationManager cfg) =>
@@ -100,11 +100,11 @@ public sealed class WolfgateCVars
 
     /// <summary>Enable periodic, separately opted-in public spills.</summary>
     public static readonly CVarDef<bool> IntimacyLeaks =
-        CVarDef.Create("wg.intimacy_leaks", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_leaks", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Allow optional aphrodisiac effects for consenting adults.</summary>
     public static readonly CVarDef<bool> IntimacyAphrodisiacsEnabled =
-        CVarDef.Create("wg.intimacy_aphrodisiacs_enabled", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_aphrodisiacs_enabled", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Shared prerequisites for mixing and using aphrodisiacs.</summary>
     public static bool AllowsAphrodisiacs(IConfigurationManager cfg)
@@ -114,7 +114,7 @@ public sealed class WolfgateCVars
 
     /// <summary>Allow climax and ejaculation within an active interaction.</summary>
     public static readonly CVarDef<bool> IntimacyClimaxEnabled =
-        CVarDef.Create("wg.intimacy_climax_enabled", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_climax_enabled", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Seconds at maximum during active intimate contact before automatic climax. Zero disables it.</summary>
     public static readonly CVarDef<int> IntimacyAutomaticClimaxSeconds =
@@ -122,11 +122,11 @@ public sealed class WolfgateCVars
 
     /// <summary>Allow consenting players to handle physical fluid deposits.</summary>
     public static readonly CVarDef<bool> IntimacyFluids =
-        CVarDef.Create("wg.intimacy_fluids", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_fluids", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Allow opt-in temporary attachment during a confirmed internal climax.</summary>
     public static readonly CVarDef<bool> IntimacyKnottingEnabled =
-        CVarDef.Create("wg.intimacy_knotting_enabled", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_knotting_enabled", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Attachment duration in seconds, limited to 1 through 300.</summary>
     public static readonly CVarDef<int> IntimacyKnottingSeconds =
@@ -140,11 +140,11 @@ public sealed class WolfgateCVars
 
     /// <summary>Allow mutually confirmed, round-local pregnancies.</summary>
     public static readonly CVarDef<bool> IntimacyReproductionEnabled =
-        CVarDef.Create("wg.intimacy_reproduction_enabled", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_reproduction_enabled", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Allow a recipient to choose egg laying instead of a regular pregnancy.</summary>
     public static readonly CVarDef<bool> IntimacyOvipositionEnabled =
-        CVarDef.Create("wg.intimacy_oviposition_enabled", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("wg.intimacy_oviposition_enabled", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>Delay before the first egg, in minutes (1 to 1440).</summary>
     public static readonly CVarDef<int> IntimacyEggDelayMinutes =
