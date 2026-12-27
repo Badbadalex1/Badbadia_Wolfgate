@@ -470,6 +470,7 @@ source commit or PR. Code AGPL-3.0, no assets.
 - [`Content.IntegrationTests/Tests/_WG/Numob/NumobBehaviourTest.cs`](../../../Content.IntegrationTests/Tests/_WG/Numob/NumobBehaviourTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/Numob/NumobCommsTest.cs`](../../../Content.IntegrationTests/Tests/_WG/Numob/NumobCommsTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/Numob/NumobCoverTest.cs`](../../../Content.IntegrationTests/Tests/_WG/Numob/NumobCoverTest.cs)
+- [`Content.IntegrationTests/Tests/_WG/Numob/NumobDryGunTest.cs`](../../../Content.IntegrationTests/Tests/_WG/Numob/NumobDryGunTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/Numob/NumobErrandTest.cs`](../../../Content.IntegrationTests/Tests/_WG/Numob/NumobErrandTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/Numob/NumobEvaBreathTest.cs`](../../../Content.IntegrationTests/Tests/_WG/Numob/NumobEvaBreathTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/Numob/NumobFamilyTest.cs`](../../../Content.IntegrationTests/Tests/_WG/Numob/NumobFamilyTest.cs)
@@ -578,6 +579,9 @@ source commit or PR. Code AGPL-3.0, no assets.
   - remember the branch condition without repeating it
   - whether the branches taken so far are exactly the running plan's
 - [`Content.Server/NPC/HTN/HTNSystem.cs`](../../NPC/HTN/HTNSystem.cs)
+  - the NPCs of this update
+  - a task can turn something into an NPC, which breaks a running query, so walk a copy.
+  - start at "count", so that NPCs left over from the last update come first.
   - log once and back off instead of rethrowing, which ended the loop for every NPC.
   - sibling branches in different subtrees have unrelated priorities
   - higher priority jobs may share an identical branch

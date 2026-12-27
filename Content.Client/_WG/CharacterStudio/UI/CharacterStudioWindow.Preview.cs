@@ -164,7 +164,8 @@ public sealed partial class CharacterStudioWindow
         };
         _tasksButton = TextButton("wg-character-studio-tasks-none", () =>
         {
-            SetMode(StudioMode.Draw);
+            // The species' own body has no list in the inspector, as only organs can be wrong with it.
+            SetMode(_doc.Body == null ? StudioMode.Organs : StudioMode.Draw);
             Pick(StudioPick.Body);
         });
         _status = new Label { ClipText = true, HorizontalExpand = true };
@@ -246,6 +247,7 @@ public sealed partial class CharacterStudioWindow
 
         ForgetOldDrafts();
         _bakedArt = _committed;
+        OnBodyShown?.Invoke(); // WOLFGATE(RaceProtogen): the visor window shows the body too
         ShowPoses();
         UpdateStack();
         UpdateDrawing();
@@ -452,6 +454,7 @@ public sealed partial class CharacterStudioWindow
 
         humanoid.BodyRigPresent = ulong.MaxValue;
         _bodies.Refresh(doll);
+        DressVisor(doll); // WOLFGATE(RaceProtogen): the visor as it was changed beside the studio
         if (uid != _body)
             DressMounts(doll);
     }
@@ -619,6 +622,7 @@ public sealed partial class CharacterStudioWindow
             }
         }
 
+        CheckOrgans();
         FillStats();
         if (error == null && _erasedTooMuch)
             error = Loc.GetString("wg-custom-marking-editor-erase-too-much", ("percent", CustomMarkingErase.MinKeptPercent));
@@ -630,7 +634,7 @@ public sealed partial class CharacterStudioWindow
         _errorButton.Text = error ?? string.Empty;
         _errorButton.ToolTip = _fault is { Part: >= 0 } ? Loc.GetString("wg-character-studio-error-pick") : error;
 
-        _tasksButton.Visible = body != null;
+        _tasksButton.Visible = body != null || _taskList.Count > 0;
         _tasksButton.Text = Loc.GetString("wg-character-studio-tasks-count", ("count", _taskList.Count));
         _tasksButton.ToolTip = Loc.GetString("wg-character-studio-tasks-tooltip");
         FillTasks();
@@ -707,6 +711,9 @@ public sealed partial class CharacterStudioWindow
 
     private string TaskText(StudioTask task)
     {
+        if (task.Text is { } text)
+            return text;
+
         return _bodies.ErrorText(task.Loc,
             ("part", task.Part >= 0 && _doc.Body is { } body && task.Part < body.Parts.Count ? PartName(task.Part) : string.Empty),
             ("number", task.Number),

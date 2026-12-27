@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.NPC.HTN;
 using Content.Shared._WG.Liquids;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
@@ -336,7 +337,7 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
             : Reagent == "Water";
     }
 
-    /// <summary>Return the surrounding liquid temperature in kelvin, excluding dry compartments.</summary>
+    /// <summary>Return the surrounding liquid temperature in kelvin, excluding dry compartments. Open water follows <c>WGSeaSpillSystem.Temperature</c>.</summary>
     public float? Immersion(EntityUid uid, out float fraction)
     {
         fraction = 0f;
@@ -346,7 +347,7 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
         if (_water.OpenSea(xf))
         {
             fraction = 1f;
-            return 285.15f;
+            return FloodWater(grid, xf.LocalPosition.Floored());
         }
         if (!HasComp<WGLiquidSurfaceComponent>(grid) && !HasComp<BiomeComponent>(grid) &&
             !_water.IsWet(uid))
@@ -357,9 +358,9 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
         fraction = Math.Min(1f, water.Depth);
         if (!water.Infinite && !water.Flood && _pools.Contents(grid, tile.GridIndices) is { } mix)
             return mix.Temperature;
-        if (water.Flood && HasComp<WGSwimBelowComponent>(xf.MapUid))
-            return 285.15f;
-        return _turf.GetContentTileDefinition(tile).ID == "WGPolarLake" ? 275.15f : 298.15f;
+        if (water.Flood)
+            return FloodWater(grid, tile.GridIndices);
+        return OpenWater(xf.MapUid, _turf.GetContentTileDefinition(tile));
     }
 
     private void OnExamine(Entity<InputMoverComponent> ent, ref ExaminedEvent args)
@@ -499,10 +500,14 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
         Step();
     }
 
-    /// <summary>Charge for keeping the head up even at rest. The shore restores ordinary recovery.</summary>
+    /// <summary>
+    /// Charge for keeping the head up even at rest. The shore restores ordinary recovery. A creature nobody plays
+    /// wanders in without knowing it tires, so it stays afloat.
+    /// </summary>
     private void TreadWater(EntityUid uid, StaminaComponent stamina)
     {
-        if (stamina.Critical || _mobs.IsIncapacitated(uid) || _water.Supported(uid))
+        if (stamina.Critical || _mobs.IsIncapacitated(uid) || _water.Supported(uid)
+            || HasComp<HTNComponent>(uid) && !HasComp<ActorComponent>(uid))
             return;
 
         if (WGSwimming.Reserve(stamina) > 0f)

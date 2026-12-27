@@ -599,6 +599,7 @@ public sealed class DrydockTest
     private static List<string> PartsOf(TestPair pair, EntityUid machine)
     {
         var em = pair.Server.EntMan;
+        em.System<Content.Server._WG.LazyParts.WGLazyPartsSystem>().Make(machine);
         var container = em.GetComponent<MachineComponent>(machine).PartContainer;
         return container.ContainedEntities
             .Where(e => em.HasComponent<MachinePartComponent>(e))
@@ -698,6 +699,7 @@ public sealed class DrydockTest
         await server.WaitAssertion(() =>
         {
             // Swap the two single manipulators for one stack of two, as a machine frame inserts them.
+            em.System<Content.Server._WG.LazyParts.WGLazyPartsSystem>().Make(gyroscope);
             var parts = em.GetComponent<MachineComponent>(gyroscope).PartContainer;
             foreach (var part in parts.ContainedEntities.ToList())
             {
@@ -1071,6 +1073,46 @@ public sealed class DrydockTest
                         $"Crane {crane} should receive 95% of its working draw within 45 s.");
                 }
             });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>One crane without power doesn't stop the others from starting a job, and sits it out.</summary>
+    [Test]
+    public async Task UnpoweredCraneSitsTheJobOut()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var em = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var cranes = new List<EntityUid>();
+        EntityUid station = default, console = default, ship = default, payer = default;
+
+        float Power(EntityUid crane)
+        {
+            var consumer = em.GetComponent<PowerConsumerComponent>(crane);
+            return consumer.ReceivedPower / consumer.DrawRate;
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            (station, console, _) = LoadDrydock(pair, map.MapId);
+            ship = CreateDamagedShip(pair, map.MapId);
+            payer = CreatePayer(pair, map.MapId);
+            cranes.AddRange(Cranes(pair, station, "South").Select(c => c.Uid));
+        });
+        await RunUntil(pair, 45, 30, () => cranes.All(crane => Power(crane) >= 0.5f));
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(cranes.All(crane => Power(crane) >= 0.5f), "The berth's cranes should have power.");
+            em.GetComponent<PowerConsumerComponent>(cranes[0]).NetworkLoad.ReceivingPower = 0f;
+
+            Assert.That(server.System<WGDrydockSystem>().TryStartRepair(console, em.GetComponent<WGDrydockConsoleComponent>(console), ship, payer),
+                "One unpowered crane kept the others from working.");
+            Assert.That(em.GetComponent<WGDrydockJobComponent>(console).Slots.Select(slot => slot.Crane),
+                Is.EquivalentTo(cranes.Skip(1).Select(crane => (EntityUid?) crane)), "The job should run on the powered cranes only.");
         });
 
         await pair.CleanReturnAsync();
